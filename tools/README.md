@@ -1,6 +1,6 @@
-# bt5-badge
+# saber-tool
 
-`bt5-badge` is the bench tooling the organizers used on the badges, packaged
+`saber-tool` is the bench tooling the organizers used on the badges, packaged
 for players. With a debug probe on the badge you can see everything the badge
 has saved and change any of it: handle, challenges, allegiance, talks, duel
 record, and the badge's id, role and secret. It also flashes firmware.
@@ -36,6 +36,13 @@ list when asked). Read-only commands leave the badge in BOOTSEL mode, ready
 for the next one. A command that writes reboots it into its firmware. Power-
 cycle the badge to leave BOOTSEL without writing. `--speed` doesn't apply.
 
+> **Made a backup over USB before December 23, 2026? Make a new one.** This
+> tool used to be called `bt5-badge`, and that version could read a saber over
+> USB as all zeros: `show` called it tampered, and `backup` saved an empty file
+> without an error. **Don't restore a backup like that**: it would overwrite
+> the saber's id and secret. If `show` said your saber was tampered, check it
+> again with this version. Backups made with a debug probe are fine.
+
 ## Setup
 
 Run these from this directory:
@@ -43,23 +50,23 @@ Run these from this directory:
 ```sh
 # Linux, once: let your user open the probe (and a badge in BOOTSEL mode),
 # then unplug and replug it
-sudo cp 69-bt5-debugprobe.rules /etc/udev/rules.d/
+sudo cp 69-saber-tool.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules && sudo udevadm trigger
 
-chmod +x bt5-badge-x86_64-linux          # bt5-badge-aarch64-linux on a 64-bit Pi
-./bt5-badge-x86_64-linux probes          # the probe (or usb:BUS:ADDR) should show up
-./bt5-badge-x86_64-linux show            # everything the badge has saved
+chmod +x saber-tool-x86_64-linux          # saber-tool-aarch64-linux on a 64-bit Pi
+./saber-tool-x86_64-linux probes          # the probe (or usb:BUS:ADDR) should show up
+./saber-tool-x86_64-linux show            # everything the badge has saved
 ```
 
 The binaries are self-contained. They need only `libudev.so.1`, which any
-systemd distro already has. The examples below write `bt5-badge` for
+systemd distro already has. The examples below write `saber-tool` for
 whichever binary you're using.
 
 **Back up first.** The identity page holds the badge's id and secret. Keep the
 backup file; `restore` puts it back:
 
 ```sh
-bt5-badge backup                         # writes bt5-badge-<id>-<time>.bin
+saber-tool backup                         # writes saber-tool-<id>-<time>.bin
 ```
 
 ## Commands
@@ -90,7 +97,7 @@ bt5-badge backup                         # writes bt5-badge-<id>-<time>.bin
 | `kiosk-key set fleet.key` | Loads a fleet key onto a kiosk or admin saber. The kiosk verifies reports with it, and the admin firmware signs its targeted commands with it. `kiosk-key show` and `kiosk-key clear` show it or remove it. |
 
 Every command that writes accepts `--dry-run`, which shows the change without
-making it. After a write, the tool resets the badge. `bt5-badge <command>
+making it. After a write, the tool resets the badge. `saber-tool <command>
 --help` explains each one.
 
 ## Things to know

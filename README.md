@@ -20,7 +20,7 @@ for play at home: games with best scores, everything unlocked, rainbow
 blades, a flashlight, and battles that pair, count down and score on their
 own. See [Play firmware](#play-firmware).
 
-> **Spoilers ahead.** `bt5-badge` can complete every challenge for you. If you
+> **Spoilers ahead.** `saber-tool` can complete every challenge for you. If you
 > would rather work them out, reverse the firmware first and reach for the
 > tool afterwards.
 
@@ -31,14 +31,14 @@ own. See [Play firmware](#play-firmware).
 | File | Runs on | What it is |
 |---|---|---|
 | `saber-fw/saber-fw` | Saber badge (RP2040) | The badge firmware, as a stripped ARM ELF. Blade, sound, IMU, IR, battles, challenges. |
-| `saber-fw/saber-kiosk-fw` | Saber badge (RP2040) | The **kiosk** firmware for the [scoreboard](scoreboard/README.md): receives and checks progress reports instead of playing. It has no key built in; you load your own with `bt5-badge kiosk-key`. |
+| `saber-fw/saber-kiosk-fw` | Saber badge (RP2040) | The **kiosk** firmware for the [scoreboard](scoreboard/README.md): receives and checks progress reports instead of playing. It has no key built in; you load your own with `saber-tool kiosk-key`. |
 | `saber-fw/saber-admin-fw` | Saber badge (RP2040) | The **organizer** firmware: `saber-social-fw` plus the full Organizer menu, booting straight past calibration. See [Admin firmware](#admin-firmware). |
 | `saber-fw/saber-social-fw` | Saber badge (RP2040) | `saber-fw` plus a **Social** tile that sends the light-show patterns from any badge, and a RAINBOW blade colour. |
 | `saber-fw/saber-play-fw` | Saber badge (RP2040) | The **family edition** for after the con: games with best scores, everything unlocked, no droids or talks. See [Play firmware](#play-firmware). |
 | `saber-fw/saber-play-fw.uf2` | Post-con saber with USB-C | The same family edition as a UF2 file, for drag-and-drop flashing over USB-C. No tools needed. See [Play firmware](#play-firmware). |
 | `saber-fw/README.md` | — | What each saber firmware does, and how to flash it. |
 | `scoreboard/` | Your computer (Linux) + a kiosk saber | **kiosk-host**, the con's leaderboard: reads reports off a kiosk saber and serves the standings page. See [scoreboard/README.md](scoreboard/README.md). |
-| `tools/` | Your computer (Linux) | **bt5-badge**, the organizers' badge tooling: reads, backs up and edits everything the badge saves, and flashes firmware. See [Editing your badge](#editing-your-badge). |
+| `tools/` | Your computer (Linux) | **saber-tool**, the organizers' badge tooling: reads, backs up and edits everything the badge saves, and flashes firmware. See [Editing your badge](#editing-your-badge). |
 | `droid-fw/remote_fw.bin` | Remote (CH32V003) | The **bench remote**. Five keys, five badge buttons, used from across the room. |
 | `droid-fw/remote_fw_lightshow.bin` | Remote (CH32V003) | The **light-show remote**. Every key fires a blade animation on each badge in range. |
 | `droid-fw/remote_fw_jeopardy.bin` | Remote (CH32V003) | The **Jeopardy remote** used to run Hacker Jeopardy: right answer, countdown, time's up and buzz-in on every blade in range, plus room-wide silence and max volume. |
@@ -108,7 +108,7 @@ Use the shortest jumpers you have and always connect ground. If `probe-rs`
 can't attach to a badge that's running, power-cycle it and run the command
 within a second or two. J1 has no reset pin.
 
-`tools/bt5-badge-x86_64-linux flash saber-fw/saber-fw` does the same job without
+`tools/saber-tool-x86_64-linux flash saber-fw/saber-fw` does the same job without
 installing anything (see below).
 
 ---
@@ -142,8 +142,8 @@ in this build. Flash it like any other saber image:
 
 ```sh
 cd tools
-./bt5-badge-x86_64-linux backup
-./bt5-badge-x86_64-linux flash ../saber-fw/saber-play-fw
+./saber-tool-x86_64-linux backup
+./saber-tool-x86_64-linux flash ../saber-fw/saber-play-fw
 ```
 
 **Post-con sabers with a USB-C port** don't need a probe or any tools. Use
@@ -169,7 +169,7 @@ data, and starts the badge over without it. The details are in
 
 ## Editing your badge
 
-[`tools/`](tools/) contains **bt5-badge**, the badge tooling the organizers
+[`tools/`](tools/) contains **saber-tool**, the badge tooling the organizers
 used, packaged for players. With the probe wired up as above, it reads and
 backs up everything the badge saves and can change any of it: handle,
 challenges, allegiance, talks, duel record, and the badge's id, role and
@@ -178,9 +178,9 @@ accepts it. It needs nothing installed:
 
 ```sh
 cd tools
-chmod +x bt5-badge-x86_64-linux          # bt5-badge-aarch64-linux on a 64-bit Pi
-./bt5-badge-x86_64-linux backup          # do this first
-./bt5-badge-x86_64-linux show
+chmod +x saber-tool-x86_64-linux          # saber-tool-aarch64-linux on a 64-bit Pi
+./saber-tool-x86_64-linux backup          # do this first
+./saber-tool-x86_64-linux show
 ```
 
 Setup and every command are covered in [tools/README.md](tools/README.md).
@@ -195,8 +195,8 @@ to the home screen even on a badge that hasn't been calibrated.
 
 ```sh
 cd tools
-./bt5-badge-x86_64-linux backup
-./bt5-badge-x86_64-linux flash ../saber-fw/saber-admin-fw
+./saber-tool-x86_64-linux backup
+./saber-tool-x86_64-linux flash ../saber-fw/saber-admin-fw
 ```
 
 The Organizer menu's **broadcasts** (light shows, songs, the opening
@@ -209,13 +209,13 @@ rows send nothing (and never show SENT) until you give it one. Make a key,
 load it onto the admin saber, then key each badge you want to control from it:
 
 ```sh
-./bt5-badge-x86_64-linux kiosk-key generate fleet.key    # keep this file
-./bt5-badge-x86_64-linux kiosk-key set fleet.key         # on the admin saber
-./bt5-badge-x86_64-linux identity --fleet-key fleet.key  # on each target saber
+./saber-tool-x86_64-linux kiosk-key generate fleet.key    # keep this file
+./saber-tool-x86_64-linux kiosk-key set fleet.key         # on the admin saber
+./saber-tool-x86_64-linux identity --fleet-key fleet.key  # on each target saber
 ```
 
 The same `fleet.key` works for a [scoreboard](scoreboard/README.md) kiosk, so
-one key can run both. Keying a badge changes its secret; `bt5-badge restore`
+one key can run both. Keying a badge changes its secret; `saber-tool restore`
 puts the original back from its backup.
 
 ---

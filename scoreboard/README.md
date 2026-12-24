@@ -37,12 +37,12 @@ had that key built in. `saber-kiosk-fw` has **no key built in**. Instead you
 make your own **fleet key**, load it onto the kiosk, and key each player
 saber from it.
 
-These examples use `bt5-badge` from [`tools/`](../tools/), written
-`bt5-badge` for whichever binary you use:
+These examples use `saber-tool` from [`tools/`](../tools/), written
+`saber-tool` for whichever binary you use:
 
 ```sh
 cd tools
-bt5-badge kiosk-key generate fleet.key     # 32 random bytes; keep this file
+saber-tool kiosk-key generate fleet.key     # 32 random bytes; keep this file
 ```
 
 ## 2. Flash the kiosk saber
@@ -50,9 +50,9 @@ bt5-badge kiosk-key generate fleet.key     # 32 random bytes; keep this file
 With the probe on the saber that will be the kiosk:
 
 ```sh
-bt5-badge backup                           # this saber's pages, first
-bt5-badge flash ../saber-fw/saber-kiosk-fw
-bt5-badge kiosk-key set fleet.key
+saber-tool backup                           # this saber's pages, first
+saber-tool flash ../saber-fw/saber-kiosk-fw
+saber-tool kiosk-key set fleet.key
 ```
 
 When it boots, the screen shows the BLACKTUQUE 5 splash with **AIM SABER
@@ -69,8 +69,8 @@ Move the probe to each saber that should report, and derive its secret from
 the same fleet key. Its progress is kept, and a backup is saved first:
 
 ```sh
-bt5-badge identity --fleet-key fleet.key              # keep its id
-bt5-badge identity --fleet-key fleet.key --id 0042    # or choose one
+saber-tool identity --fleet-key fleet.key              # keep its id
+saber-tool identity --fleet-key fleet.key --id 0042    # or choose one
 ```
 
 Give each saber its own id. The leaderboard lists sabers by id, so two
@@ -83,7 +83,7 @@ On the computer the probe is plugged into:
 ```sh
 tar xzf kiosk-host-x86_64-unknown-linux-gnu.2.17.tar.gz   # or the aarch64 one
 cd kiosk-host-x86_64-unknown-linux-gnu.2.17/
-sudo cp 69-bt5-debugprobe.rules /etc/udev/rules.d/
+sudo cp 69-saber-tool.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
@@ -148,7 +148,7 @@ restart.
 - A saber whose secret didn't come from the kiosk's fleet key gets nothing on
   the kiosk: no chime, no flash, and it doesn't appear on the page. That
   includes a saber still on its con identity. Run `identity --fleet-key` on
-  it. `bt5-badge restore` puts its original identity back afterwards.
+  it. `saber-tool restore` puts its original identity back afterwards.
 - Swapping in a new fleet key means rekeying every player saber from it.
 - `kiosk-host --no-probe` serves the saved `leaderboard.json` without a saber
   attached. Use it to try out the pages or to show final results.

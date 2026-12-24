@@ -23,8 +23,8 @@ Any of them, with the SWD probe described in the
 
 ```sh
 cd ../tools
-./bt5-badge-x86_64-linux backup                     # do this first
-./bt5-badge-x86_64-linux flash ../saber-fw/saber-play-fw
+./saber-tool-x86_64-linux backup                     # do this first
+./saber-tool-x86_64-linux flash ../saber-fw/saber-play-fw
 ```
 
 or with `probe-rs`:
@@ -153,12 +153,12 @@ Family firmware from before October 16 didn't manage it, so update the family
 saber first. See https://saberbadge.ca/battle.
 
 **Going back:** the conference images can't read the saved data this
-build writes, and start the badge over without it. Run `bt5-badge backup`
+build writes, and start the badge over without it. Run `saber-tool backup`
 before you flash `saber-play-fw`; to go back, flash the other image and
-`bt5-badge restore` that file. Anything since the backup stays behind.
+`saber-tool restore` that file. Anything since the backup stays behind.
 
 **Setup Broadcasts** appears only on a badge whose role is organizer (set it
-with `bt5-badge identity`). It sends quiet, loud, light shows and the rick
+with `saber-tool identity`). It sends quiet, loud, light shows and the rick
 roll to every saber in range. **Reset Others** sends a reset to one saber by
 its 4-digit id. Like the admin firmware's targeted rows, it needs a fleet
 key on the sending saber and on each target (see
@@ -185,4 +185,4 @@ targeted rows (GRANT, TALK, NEURALYZE and SET ROLE) need a fleet key; see
 Turns a saber into the receiver for the
 [scoreboard](../scoreboard/README.md): it listens for progress reports,
 checks each one, and keeps them for `kiosk-host` to read over SWD. It
-doesn't play. It has no key built in; load one with `bt5-badge kiosk-key`.
+doesn't play. It has no key built in; load one with `saber-tool kiosk-key`.

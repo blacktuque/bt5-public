@@ -2,7 +2,7 @@
 
 The binaries in this repository contain third-party open-source software, used under its own licence, which the [LICENSE](LICENSE) of this repository does not change. This file reproduces those notices.
 
-- **Saber firmware** (`saber-fw`, `saber-social-fw`, `saber-kiosk-fw`, `saber-admin-fw`) and the host tools (`tools/bt5-badge-*`, `scoreboard/kiosk-host`) are built with Rust and link the Rust standard library (`core`, `alloc`, and for the host tools `std`), © The Rust Project Developers, under MIT OR Apache-2.0, plus the crates listed below.
+- **Saber firmware** (`saber-fw`, `saber-social-fw`, `saber-kiosk-fw`, `saber-admin-fw`) and the host tools (`tools/saber-tool-*`, `scoreboard/kiosk-host`) are built with Rust and link the Rust standard library (`core`, `alloc`, and for the host tools `std`), © The Rust Project Developers, under MIT OR Apache-2.0, plus the crates listed below.
 - The saber firmware includes the RP2040 second-stage bootloader (`rp2040-boot2`), © Raspberry Pi (Trading) Ltd., BSD-3-Clause.
 - The on-screen Aurebesh lettering is rasterised from **Aurebesh Condensed** by Neale Davidson, [Pixel Sagas](https://www.pixelsagas.com), embedded under the Pixel Sagas freeware licence. The font files themselves are not distributed here.
 - The remote firmware (`remote_fw*.bin`) has its own licence; see [LICENSE](LICENSE).
@@ -11,70 +11,70 @@ The binaries in this repository contain third-party open-source software, used u
 
 | Crate | Version | Licence | In |
 |---|---|---|---|
-| adler | 1.0.2 | 0BSD OR MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| adler2 | 2.0.1 | 0BSD OR MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| aho-corasick | 1.1.4 | Unlicense OR MIT | bt5-badge, saber firmware, kiosk-host |
-| anstream | 1.0.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| anstyle | 1.0.14 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| anstyle-parse | 1.0.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| anstyle-query | 1.1.5 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| anyhow | 1.0.103 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
+| adler | 1.0.2 | 0BSD OR MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| adler2 | 2.0.1 | 0BSD OR MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| aho-corasick | 1.1.4 | Unlicense OR MIT | saber-tool, saber firmware, kiosk-host |
+| anstream | 1.0.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| anstyle | 1.0.14 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| anstyle-parse | 1.0.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| anstyle-query | 1.1.5 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| anyhow | 1.0.103 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | arrayvec | 0.7.8 | MIT OR Apache-2.0 | saber firmware |
-| async-io | 2.6.0 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
+| async-io | 2.6.0 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | atomic-polyfill | 1.0.3 | MIT OR Apache-2.0 | saber firmware |
-| atomic-waker | 1.1.2 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
+| atomic-waker | 1.1.2 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | az | 1.2.1 | MIT/Apache-2.0 | saber firmware |
 | bare-metal | 0.2.5 | MIT OR Apache-2.0 | saber firmware |
-| base64 | 0.22.1 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| bincode | 1.3.3 | MIT | bt5-badge, kiosk-host |
+| base64 | 0.22.1 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| bincode | 1.3.3 | MIT | saber-tool, kiosk-host |
 | bitfield | 0.13.2 | MIT OR Apache-2.0 | saber firmware |
-| bitfield | 0.15.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| bitflags | 2.13.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| bitvec | 1.1.1 | MIT | bt5-badge, kiosk-host |
-| block-buffer | 0.10.4 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
+| bitfield | 0.15.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| bitflags | 2.13.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| bitvec | 1.1.1 | MIT | saber-tool, kiosk-host |
+| block-buffer | 0.10.4 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | bytemuck | 1.25.0 | Zlib OR Apache-2.0 OR MIT | saber firmware |
-| bytemuck | 1.25.1 | Zlib OR Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| bytemuck_derive | 1.11.0 | Zlib OR Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| byteorder | 1.5.0 | Unlicense OR MIT | bt5-badge, saber firmware, kiosk-host |
-| cfg-if | 1.0.4 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| clap | 4.6.1 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| clap_builder | 4.6.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| clap_derive | 4.6.1 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| clap_lex | 1.1.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| cobs | 0.3.0 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
+| bytemuck | 1.25.1 | Zlib OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| bytemuck_derive | 1.11.0 | Zlib OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| byteorder | 1.5.0 | Unlicense OR MIT | saber-tool, saber firmware, kiosk-host |
+| cfg-if | 1.0.4 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| clap | 4.6.1 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| clap_builder | 4.6.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| clap_derive | 4.6.1 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| clap_lex | 1.1.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| cobs | 0.3.0 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | codespan-reporting | 0.11.1 | Apache-2.0 | saber firmware |
-| colorchoice | 1.0.5 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| concurrent-queue | 2.5.0 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
+| colorchoice | 1.0.5 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| concurrent-queue | 2.5.0 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | cortex-m | 0.7.7 | MIT OR Apache-2.0 | saber firmware |
 | cortex-m-rt | 0.7.5 | MIT OR Apache-2.0 | saber firmware |
 | cortex-m-rt-macros | 0.7.5 | MIT OR Apache-2.0 | saber firmware |
-| cpufeatures | 0.2.17 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| crc32fast | 1.5.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
+| cpufeatures | 0.2.17 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| crc32fast | 1.5.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | critical-section | 1.2.0 | MIT OR Apache-2.0 | saber firmware |
-| crossbeam-utils | 0.8.22 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| crypto-common | 0.1.7 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| csv | 1.4.0 | Unlicense/MIT | bt5-badge, kiosk-host |
-| csv-core | 0.1.13 | Unlicense/MIT | bt5-badge, kiosk-host |
-| darling | 0.14.4 | MIT | bt5-badge, kiosk-host |
+| crossbeam-utils | 0.8.22 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| crypto-common | 0.1.7 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| csv | 1.4.0 | Unlicense/MIT | saber-tool, kiosk-host |
+| csv-core | 0.1.13 | Unlicense/MIT | saber-tool, kiosk-host |
+| darling | 0.14.4 | MIT | saber-tool, kiosk-host |
 | darling | 0.20.11 | MIT | saber firmware |
-| darling_core | 0.14.4 | MIT | bt5-badge, kiosk-host |
+| darling_core | 0.14.4 | MIT | saber-tool, kiosk-host |
 | darling_core | 0.20.11 | MIT | saber firmware |
-| darling_macro | 0.14.4 | MIT | bt5-badge, kiosk-host |
+| darling_macro | 0.14.4 | MIT | saber-tool, kiosk-host |
 | darling_macro | 0.20.11 | MIT | saber firmware |
-| deku | 0.16.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| deku_derive | 0.16.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| digest | 0.10.7 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| displaydoc | 0.2.6 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| docsplay | 0.1.3 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| docsplay-macros | 0.1.2 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
+| deku | 0.16.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| deku_derive | 0.16.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| digest | 0.10.7 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| displaydoc | 0.2.6 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| docsplay | 0.1.3 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| docsplay-macros | 0.1.2 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | document-features | 0.2.12 | MIT OR Apache-2.0 | saber firmware |
-| dunce | 1.0.5 | CC0-1.0 OR MIT-0 OR Apache-2.0 | bt5-badge, kiosk-host |
-| either | 1.16.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
+| dunce | 1.0.5 | CC0-1.0 OR MIT-0 OR Apache-2.0 | saber-tool, kiosk-host |
+| either | 1.16.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | embassy-embedded-hal | 0.3.2 | MIT OR Apache-2.0 | saber firmware |
 | embassy-embedded-hal | 0.4.0 | MIT OR Apache-2.0 | saber firmware |
 | embassy-executor | 0.7.0 | MIT OR Apache-2.0 | saber firmware |
 | embassy-executor-macros | 0.6.2 | MIT OR Apache-2.0 | saber firmware |
-| embassy-futures | 0.1.2 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
+| embassy-futures | 0.1.2 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | embassy-hal-internal | 0.2.0 | MIT OR Apache-2.0 | saber firmware |
 | embassy-hal-internal | 0.3.0 | MIT OR Apache-2.0 | saber firmware |
 | embassy-rp | 0.4.0 | MIT OR Apache-2.0 | saber firmware |
@@ -95,188 +95,188 @@ The binaries in this repository contain third-party open-source software, used u
 | embedded-io-async | 0.6.1 | MIT OR Apache-2.0 | saber firmware |
 | embedded-storage | 0.3.1 | MIT OR Apache-2.0 | saber firmware |
 | embedded-storage-async | 0.4.1 | MIT OR Apache-2.0 | saber firmware |
-| equivalent | 1.0.2 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| esp-idf-part | 0.5.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| espflash | 3.3.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| fastrand | 2.4.1 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
+| equivalent | 1.0.2 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| esp-idf-part | 0.5.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| espflash | 3.3.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| fastrand | 2.4.1 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | fixed | 1.29.0 | MIT/Apache-2.0 | saber firmware |
-| flate2 | 1.1.9 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
+| flate2 | 1.1.9 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | float-cmp | 0.9.0 | MIT | saber firmware |
-| fnv | 1.0.7 | Apache-2.0 / MIT | bt5-badge, saber firmware, kiosk-host |
-| form_urlencoded | 1.2.2 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| funty | 2.0.0 | MIT | bt5-badge, kiosk-host |
-| futures-core | 0.3.32 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| futures-io | 0.3.32 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| futures-lite | 2.6.1 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
+| fnv | 1.0.7 | Apache-2.0 / MIT | saber-tool, saber firmware, kiosk-host |
+| form_urlencoded | 1.2.2 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| funty | 2.0.0 | MIT | saber-tool, kiosk-host |
+| futures-core | 0.3.32 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| futures-io | 0.3.32 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| futures-lite | 2.6.1 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | futures-sink | 0.3.32 | MIT OR Apache-2.0 | saber firmware |
 | futures-task | 0.3.32 | MIT OR Apache-2.0 | saber firmware |
 | futures-util | 0.3.32 | MIT OR Apache-2.0 | saber firmware |
-| generic-array | 0.14.7 | MIT | bt5-badge, saber firmware, kiosk-host |
-| gimli | 0.29.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
+| generic-array | 0.14.7 | MIT | saber-tool, saber firmware, kiosk-host |
+| gimli | 0.29.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | half | 2.7.1 | MIT OR Apache-2.0 | saber firmware |
-| hash32 | 0.3.1 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| hashbrown | 0.17.1 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| heapless | 0.8.0 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| heck | 0.5.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| hidapi | 2.6.6 | MIT | bt5-badge, kiosk-host |
-| hmac | 0.12.1 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| icu_collections | 2.2.0 | Unicode-3.0 | bt5-badge, kiosk-host |
-| icu_locale_core | 2.2.0 | Unicode-3.0 | bt5-badge, kiosk-host |
-| icu_normalizer | 2.2.0 | Unicode-3.0 | bt5-badge, kiosk-host |
-| icu_normalizer_data | 2.2.0 | Unicode-3.0 | bt5-badge, kiosk-host |
-| icu_properties | 2.2.0 | Unicode-3.0 | bt5-badge, kiosk-host |
-| icu_properties_data | 2.2.0 | Unicode-3.0 | bt5-badge, kiosk-host |
-| icu_provider | 2.2.0 | Unicode-3.0 | bt5-badge, kiosk-host |
-| ident_case | 1.0.1 | MIT/Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| idna | 1.1.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| idna_adapter | 1.2.2 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| ihex | 3.0.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| indexmap | 2.14.0 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| io-lifetimes | 1.0.11 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| is_terminal_polyfill | 1.70.2 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| itertools | 0.12.1 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| itoa | 1.0.18 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| jep106 | 0.2.10 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
+| hash32 | 0.3.1 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| hashbrown | 0.17.1 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| heapless | 0.8.0 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| heck | 0.5.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| hidapi | 2.6.6 | MIT | saber-tool, kiosk-host |
+| hmac | 0.12.1 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| icu_collections | 2.2.0 | Unicode-3.0 | saber-tool, kiosk-host |
+| icu_locale_core | 2.2.0 | Unicode-3.0 | saber-tool, kiosk-host |
+| icu_normalizer | 2.2.0 | Unicode-3.0 | saber-tool, kiosk-host |
+| icu_normalizer_data | 2.2.0 | Unicode-3.0 | saber-tool, kiosk-host |
+| icu_properties | 2.2.0 | Unicode-3.0 | saber-tool, kiosk-host |
+| icu_properties_data | 2.2.0 | Unicode-3.0 | saber-tool, kiosk-host |
+| icu_provider | 2.2.0 | Unicode-3.0 | saber-tool, kiosk-host |
+| ident_case | 1.0.1 | MIT/Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| idna | 1.1.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| idna_adapter | 1.2.2 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| ihex | 3.0.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| indexmap | 2.14.0 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| io-lifetimes | 1.0.11 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| is_terminal_polyfill | 1.70.2 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| itertools | 0.12.1 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| itoa | 1.0.18 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| jep106 | 0.2.10 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | lalrpop-util | 0.22.2 | Apache-2.0 OR MIT | saber firmware |
-| libc | 0.2.186 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| libudev-sys | 0.1.4 | MIT | bt5-badge, kiosk-host |
-| linux-raw-sys | 0.12.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| linux-raw-sys | 0.4.15 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| litemap | 0.8.2 | Unicode-3.0 | bt5-badge, kiosk-host |
+| libc | 0.2.186 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| libudev-sys | 0.1.4 | MIT | saber-tool, kiosk-host |
+| linux-raw-sys | 0.12.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| linux-raw-sys | 0.4.15 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| litemap | 0.8.2 | Unicode-3.0 | saber-tool, kiosk-host |
 | litrs | 1.0.0 | MIT OR Apache-2.0 | saber firmware |
-| lock_api | 0.4.14 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| log | 0.4.33 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| md-5 | 0.10.6 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| md5 | 0.7.0 | Apache-2.0/MIT | bt5-badge, kiosk-host |
+| lock_api | 0.4.14 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| log | 0.4.33 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| md-5 | 0.10.6 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| md5 | 0.7.0 | Apache-2.0/MIT | saber-tool, kiosk-host |
 | memchr | 2.8.2 | Unlicense OR MIT | saber firmware |
-| memchr | 2.8.3 | Unlicense OR MIT | bt5-badge, kiosk-host |
-| micromath | 2.1.0 | Apache-2.0 OR MIT | bt5-badge, saber firmware, kiosk-host |
-| miette | 7.6.0 | Apache-2.0 | bt5-badge, kiosk-host |
-| miette-derive | 7.6.0 | Apache-2.0 | bt5-badge, kiosk-host |
-| miniz_oxide | 0.7.4 | MIT OR Zlib OR Apache-2.0 | bt5-badge, kiosk-host |
-| miniz_oxide | 0.8.9 | MIT OR Zlib OR Apache-2.0 | bt5-badge, kiosk-host |
+| memchr | 2.8.3 | Unlicense OR MIT | saber-tool, kiosk-host |
+| micromath | 2.1.0 | Apache-2.0 OR MIT | saber-tool, saber firmware, kiosk-host |
+| miette | 7.6.0 | Apache-2.0 | saber-tool, kiosk-host |
+| miette-derive | 7.6.0 | Apache-2.0 | saber-tool, kiosk-host |
+| miniz_oxide | 0.7.4 | MIT OR Zlib OR Apache-2.0 | saber-tool, kiosk-host |
+| miniz_oxide | 0.8.9 | MIT OR Zlib OR Apache-2.0 | saber-tool, kiosk-host |
 | mipidsi | 0.9.0 | MIT | saber firmware |
 | nb | 0.1.3 | MIT OR Apache-2.0 | saber firmware |
 | nb | 1.1.0 | MIT OR Apache-2.0 | saber firmware |
-| nix | 0.30.1 | MIT | bt5-badge, kiosk-host |
-| num-traits | 0.2.19 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
+| nix | 0.30.1 | MIT | saber-tool, kiosk-host |
+| num-traits | 0.2.19 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | num_enum | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 | saber firmware |
 | num_enum_derive | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 | saber firmware |
-| nusb | 0.1.14 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| object | 0.35.0 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| once_cell | 1.21.4 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| parking | 2.2.1 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| parking_lot | 0.12.5 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| parking_lot_core | 0.9.12 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| parse_int | 0.6.0 | Apache-2.0/MIT/BSL-1.0/CC0-1.0 | bt5-badge, kiosk-host |
-| paste | 1.0.15 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| percent-encoding | 2.3.2 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| pin-project-lite | 0.2.17 | Apache-2.0 OR MIT | bt5-badge, saber firmware, kiosk-host |
+| nusb | 0.1.14 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| object | 0.35.0 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| once_cell | 1.21.4 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| parking | 2.2.1 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| parking_lot | 0.12.5 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| parking_lot_core | 0.9.12 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| parse_int | 0.6.0 | Apache-2.0/MIT/BSL-1.0/CC0-1.0 | saber-tool, kiosk-host |
+| paste | 1.0.15 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| percent-encoding | 2.3.2 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| pin-project-lite | 0.2.17 | Apache-2.0 OR MIT | saber-tool, saber firmware, kiosk-host |
 | pio | 0.3.0 | MIT | saber firmware |
 | pio-core | 0.3.0 | MIT | saber firmware |
 | pio-parser | 0.3.0 | MIT | saber firmware |
 | pio-proc | 0.3.0 | MIT | saber firmware |
-| polling | 3.11.0 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
+| polling | 3.11.0 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | portable-atomic | 1.13.1 | Apache-2.0 OR MIT | saber firmware |
-| postcard | 1.1.3 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| potential_utf | 0.1.5 | Unicode-3.0 | bt5-badge, kiosk-host |
-| probe-rs | 0.24.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| probe-rs-target | 0.24.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| proc-macro-crate | 1.3.1 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
+| postcard | 1.1.3 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| potential_utf | 0.1.5 | Unicode-3.0 | saber-tool, kiosk-host |
+| probe-rs | 0.24.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| probe-rs-target | 0.24.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| proc-macro-crate | 1.3.1 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | proc-macro-error-attr2 | 2.0.0 | MIT OR Apache-2.0 | saber firmware |
 | proc-macro-error2 | 2.0.1 | MIT OR Apache-2.0 | saber firmware |
-| proc-macro2 | 1.0.106 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| quote | 1.0.46 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| radium | 0.7.0 | MIT | bt5-badge, kiosk-host |
+| proc-macro2 | 1.0.106 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| quote | 1.0.46 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| radium | 0.7.0 | MIT | saber-tool, kiosk-host |
 | rand_core | 0.6.4 | MIT OR Apache-2.0 | saber firmware |
-| regex | 1.13.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
+| regex | 1.13.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | regex-automata | 0.4.14 | MIT OR Apache-2.0 | saber firmware |
-| regex-automata | 0.4.15 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| regex-syntax | 0.8.11 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
+| regex-automata | 0.4.15 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| regex-syntax | 0.8.11 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | rgb | 0.8.53 | MIT | saber firmware |
-| rmp | 0.8.15 | MIT | bt5-badge, kiosk-host |
-| rmp-serde | 1.3.1 | MIT | bt5-badge, kiosk-host |
+| rmp | 0.8.15 | MIT | saber-tool, kiosk-host |
+| rmp-serde | 1.3.1 | MIT | saber-tool, kiosk-host |
 | rp-pac | 7.0.0 | BSD-3-Clause | saber firmware |
 | rp2040-boot2 | 0.3.0 | BSD-3-Clause | saber firmware |
-| rustix | 0.38.44 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| rustix | 1.1.4 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | bt5-badge, kiosk-host |
+| rustix | 0.38.44 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| rustix | 1.1.4 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | rustversion | 1.0.22 | MIT OR Apache-2.0 | saber firmware |
-| rustversion | 1.0.23 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| ryu | 1.0.23 | Apache-2.0 OR BSL-1.0 | bt5-badge, kiosk-host |
-| scopeguard | 1.2.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| scroll | 0.12.0 | MIT | bt5-badge, kiosk-host |
-| serde | 1.0.228 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| serde_core | 1.0.228 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| serde_derive | 1.0.228 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
+| rustversion | 1.0.23 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| ryu | 1.0.23 | Apache-2.0 OR BSL-1.0 | saber-tool, kiosk-host |
+| scopeguard | 1.2.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| scroll | 0.12.0 | MIT | saber-tool, kiosk-host |
+| serde | 1.0.228 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| serde_core | 1.0.228 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| serde_derive | 1.0.228 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | serde_json | 1.0.151 | MIT OR Apache-2.0 | kiosk-host |
-| serde_plain | 1.0.2 | MIT/Apache-2.0 | bt5-badge, kiosk-host |
+| serde_plain | 1.0.2 | MIT/Apache-2.0 | saber-tool, kiosk-host |
 | serde_spanned | 0.6.9 | MIT OR Apache-2.0 | kiosk-host |
-| serde_yaml | 0.9.34+deprecated | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| sha2 | 0.10.9 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
+| serde_yaml | 0.9.34+deprecated | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| sha2 | 0.10.9 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | sha2-const-stable | 0.1.0 | MIT OR Apache-2.0 | saber firmware |
-| simd-adler32 | 0.3.9 | MIT | bt5-badge, kiosk-host |
-| siphasher | 1.0.3 | MIT/Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| slab | 0.4.12 | MIT | bt5-badge, kiosk-host |
-| smallvec | 1.15.2 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
+| simd-adler32 | 0.3.9 | MIT | saber-tool, kiosk-host |
+| siphasher | 1.0.3 | MIT/Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| slab | 0.4.12 | MIT | saber-tool, kiosk-host |
+| smallvec | 1.15.2 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | smart-leds | 0.4.0 | MIT OR Apache-2.0 | saber firmware |
 | smart-leds-trait | 0.3.2 | MIT OR Apache-2.0 | saber firmware |
-| stable_deref_trait | 1.2.1 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| static_assertions | 1.1.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
+| stable_deref_trait | 1.2.1 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| static_assertions | 1.1.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | static_cell | 2.1.1 | MIT OR Apache-2.0 | saber firmware |
-| strsim | 0.10.0 | MIT | bt5-badge, kiosk-host |
-| strsim | 0.11.1 | MIT | bt5-badge, saber firmware, kiosk-host |
-| strum | 0.26.3 | MIT | bt5-badge, kiosk-host |
-| strum_macros | 0.26.4 | MIT | bt5-badge, kiosk-host |
-| subtle | 2.6.1 | BSD-3-Clause | bt5-badge, saber firmware, kiosk-host |
-| svg | 0.17.0 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| syn | 1.0.109 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| syn | 2.0.118 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| synstructure | 0.13.2 | MIT | bt5-badge, kiosk-host |
-| tap | 1.0.1 | MIT | bt5-badge, kiosk-host |
+| strsim | 0.10.0 | MIT | saber-tool, kiosk-host |
+| strsim | 0.11.1 | MIT | saber-tool, saber firmware, kiosk-host |
+| strum | 0.26.3 | MIT | saber-tool, kiosk-host |
+| strum_macros | 0.26.4 | MIT | saber-tool, kiosk-host |
+| subtle | 2.6.1 | BSD-3-Clause | saber-tool, saber firmware, kiosk-host |
+| svg | 0.17.0 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| syn | 1.0.109 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| syn | 2.0.118 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| synstructure | 0.13.2 | MIT | saber-tool, kiosk-host |
+| tap | 1.0.1 | MIT | saber-tool, kiosk-host |
 | termcolor | 1.4.1 | Unlicense OR MIT | saber firmware |
-| thiserror | 1.0.69 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| thiserror | 2.0.18 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| thiserror-impl | 1.0.69 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| thiserror-impl | 2.0.18 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| tinystr | 0.8.3 | Unicode-3.0 | bt5-badge, kiosk-host |
+| thiserror | 1.0.69 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| thiserror | 2.0.18 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| thiserror-impl | 1.0.69 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| thiserror-impl | 2.0.18 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| tinystr | 0.8.3 | Unicode-3.0 | saber-tool, kiosk-host |
 | toml | 0.8.23 | MIT OR Apache-2.0 | kiosk-host |
-| toml_datetime | 0.6.11 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| toml_edit | 0.19.15 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
+| toml_datetime | 0.6.11 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| toml_edit | 0.19.15 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | toml_edit | 0.22.27 | MIT OR Apache-2.0 | kiosk-host |
 | toml_write | 0.1.2 | MIT OR Apache-2.0 | kiosk-host |
-| tracing | 0.1.44 | MIT | bt5-badge, kiosk-host |
-| tracing-attributes | 0.1.31 | MIT | bt5-badge, kiosk-host |
-| tracing-core | 0.1.36 | MIT | bt5-badge, kiosk-host |
-| typed-path | 0.8.0 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| typenum | 1.20.1 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| udev | 0.9.3 | MIT | bt5-badge, kiosk-host |
-| uf2-decode | 0.2.0 | MIT | bt5-badge, kiosk-host |
-| unicode-ident | 1.0.24 | (MIT OR Apache-2.0) AND Unicode-3.0 | bt5-badge, saber firmware, kiosk-host |
-| unicode-width | 0.1.14 | MIT OR Apache-2.0 | bt5-badge, saber firmware, kiosk-host |
-| unsafe-libyaml | 0.2.11 | MIT | bt5-badge, kiosk-host |
-| url | 2.5.8 | MIT OR Apache-2.0 | bt5-badge, kiosk-host |
-| utf8_iter | 1.0.4 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| utf8parse | 0.2.2 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
+| tracing | 0.1.44 | MIT | saber-tool, kiosk-host |
+| tracing-attributes | 0.1.31 | MIT | saber-tool, kiosk-host |
+| tracing-core | 0.1.36 | MIT | saber-tool, kiosk-host |
+| typed-path | 0.8.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| typenum | 1.20.1 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| udev | 0.9.3 | MIT | saber-tool, kiosk-host |
+| uf2-decode | 0.2.0 | MIT | saber-tool, kiosk-host |
+| unicode-ident | 1.0.24 | (MIT OR Apache-2.0) AND Unicode-3.0 | saber-tool, saber firmware, kiosk-host |
+| unicode-width | 0.1.14 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| unsafe-libyaml | 0.2.11 | MIT | saber-tool, kiosk-host |
+| url | 2.5.8 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| utf8_iter | 1.0.4 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| utf8parse | 0.2.2 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | vcell | 0.1.3 | MIT OR Apache-2.0 | saber firmware |
 | void | 1.0.2 | MIT | saber firmware |
 | volatile-register | 0.2.2 | MIT OR Apache-2.0 | saber firmware |
-| winnow | 0.5.40 | MIT | bt5-badge, kiosk-host |
+| winnow | 0.5.40 | MIT | saber-tool, kiosk-host |
 | winnow | 0.7.15 | MIT | kiosk-host |
-| writeable | 0.6.3 | Unicode-3.0 | bt5-badge, kiosk-host |
-| wyz | 0.5.1 | MIT | bt5-badge, kiosk-host |
-| xmas-elf | 0.9.1 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| yoke | 0.8.3 | Unicode-3.0 | bt5-badge, kiosk-host |
-| yoke-derive | 0.8.2 | Unicode-3.0 | bt5-badge, kiosk-host |
-| zero | 0.1.3 | Apache-2.0 OR MIT | bt5-badge, kiosk-host |
-| zerocopy | 0.7.35 | BSD-2-Clause OR Apache-2.0 OR MIT | bt5-badge, kiosk-host |
+| writeable | 0.6.3 | Unicode-3.0 | saber-tool, kiosk-host |
+| wyz | 0.5.1 | MIT | saber-tool, kiosk-host |
+| xmas-elf | 0.9.1 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| yoke | 0.8.3 | Unicode-3.0 | saber-tool, kiosk-host |
+| yoke-derive | 0.8.2 | Unicode-3.0 | saber-tool, kiosk-host |
+| zero | 0.1.3 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| zerocopy | 0.7.35 | BSD-2-Clause OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | zerocopy | 0.8.52 | BSD-2-Clause OR Apache-2.0 OR MIT | saber firmware |
-| zerocopy-derive | 0.7.35 | BSD-2-Clause OR Apache-2.0 OR MIT | bt5-badge, kiosk-host |
+| zerocopy-derive | 0.7.35 | BSD-2-Clause OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | zerocopy-derive | 0.8.52 | BSD-2-Clause OR Apache-2.0 OR MIT | saber firmware |
-| zerofrom | 0.1.8 | Unicode-3.0 | bt5-badge, kiosk-host |
-| zerofrom-derive | 0.1.7 | Unicode-3.0 | bt5-badge, kiosk-host |
-| zerotrie | 0.2.4 | Unicode-3.0 | bt5-badge, kiosk-host |
-| zerovec | 0.11.6 | Unicode-3.0 | bt5-badge, kiosk-host |
-| zerovec-derive | 0.11.3 | Unicode-3.0 | bt5-badge, kiosk-host |
+| zerofrom | 0.1.8 | Unicode-3.0 | saber-tool, kiosk-host |
+| zerofrom-derive | 0.1.7 | Unicode-3.0 | saber-tool, kiosk-host |
+| zerotrie | 0.2.4 | Unicode-3.0 | saber-tool, kiosk-host |
+| zerovec | 0.11.6 | Unicode-3.0 | saber-tool, kiosk-host |
+| zerovec-derive | 0.11.3 | Unicode-3.0 | saber-tool, kiosk-host |
 | zmij | 1.0.23 | MIT | kiosk-host |
 
 ## Licence texts
