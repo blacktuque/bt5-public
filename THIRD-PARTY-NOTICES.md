@@ -4,7 +4,7 @@ The binaries in this repository contain third-party open-source software, used u
 
 - **Saber firmware** (`saber-fw`, `saber-social-fw`, `saber-kiosk-fw`, `saber-admin-fw`) and the host tools (`tools/saber-tool-*`, `scoreboard/kiosk-host`) are built with Rust and link the Rust standard library (`core`, `alloc`, and for the host tools `std`), © The Rust Project Developers, under MIT OR Apache-2.0, plus the crates listed below.
 - The Linux app (`tools/saber-tool-x86_64-linux.AppImage`) starts with the unmodified [AppImage type2-runtime](https://github.com/AppImage/type2-runtime/tree/20251108), release `20251108` (MIT). It is statically linked with libfuse 3.15.0 (LGPL-2.1), squashfuse 0.5.2 (BSD-2-Clause), zstd (BSD-3-Clause), zlib, mimalloc (MIT) and musl (MIT). That page has its source, its libfuse patch and its build scripts, so it can be rebuilt with another libfuse.
-- The Windows and Linux apps (`tools/saber-tool-x86_64-windows.exe`, `tools/saber-tool-x86_64-linux.AppImage`) draw their text with the fonts egui bundles: Ubuntu Light (Ubuntu Font Licence), Hack (MIT and Bitstream Vera), Noto Emoji (SIL OFL 1.1), emoji-icon-font (MIT) and egui-icons. Their licences are towards the end of this file.
+- The Windows, Linux and macOS apps (`tools/saber-tool-x86_64-windows.exe`, `tools/saber-tool-x86_64-linux.AppImage`, `tools/saber-tool-macos.zip`) draw their text with the fonts egui bundles: Ubuntu Light (Ubuntu Font Licence), Hack (MIT and Bitstream Vera), Noto Emoji (SIL OFL 1.1), emoji-icon-font (MIT) and egui-icons. Their licences are towards the end of this file.
 - The saber firmware includes the RP2040 second-stage bootloader (`rp2040-boot2`), © Raspberry Pi (Trading) Ltd., BSD-3-Clause.
 - The on-screen Aurebesh lettering is rasterised from **Aurebesh Condensed** by Neale Davidson, [Pixel Sagas](https://www.pixelsagas.com), embedded under the Pixel Sagas freeware licence. The font files themselves are not distributed here.
 - The remote firmware (`remote_fw*.bin`) has its own licence; see [LICENSE](LICENSE).
@@ -13,10 +13,10 @@ The binaries in this repository contain third-party open-source software, used u
 
 | Crate | Version | Licence | In |
 |---|---|---|---|
-| accesskit | 0.25.2 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| accesskit | 0.25.2 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | adler | 1.0.2 | 0BSD OR MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | adler2 | 2.0.1 | 0BSD OR MIT OR Apache-2.0 | saber-tool, kiosk-host |
-| ahash | 0.8.17 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| ahash | 0.8.17 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | aho-corasick | 1.1.4 | Unlicense OR MIT | saber-tool, saber firmware, kiosk-host |
 | anstream | 1.0.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | anstyle | 1.0.14 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
@@ -25,7 +25,7 @@ The binaries in this repository contain third-party open-source software, used u
 | anstyle-wincon | 3.0.11 | MIT OR Apache-2.0 | saber-tool for Windows |
 | anyhow | 1.0.103 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | arrayvec | 0.7.8 | MIT OR Apache-2.0 | saber firmware |
-| arrayvec | 0.7.9 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| arrayvec | 0.7.9 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | as-raw-xcb-connection | 1.0.1 | MIT OR Apache-2.0 | saber-tool AppImage |
 | ashpd | 0.11.1 | MIT | saber-tool AppImage |
 | async-broadcast | 0.7.2 | MIT OR Apache-2.0 | saber-tool AppImage |
@@ -48,27 +48,35 @@ The binaries in this repository contain third-party open-source software, used u
 | bincode | 1.3.3 | MIT | saber-tool, kiosk-host |
 | bitfield | 0.13.2 | MIT OR Apache-2.0 | saber firmware |
 | bitfield | 0.15.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
+| bitflags | 1.3.2 | MIT/Apache-2.0 | saber-tool macOS app |
 | bitflags | 2.13.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | bitvec | 1.1.1 | MIT | saber-tool, kiosk-host |
 | block-buffer | 0.10.4 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| block2 | 0.5.1 | MIT | saber-tool macOS app |
+| block2 | 0.6.2 | MIT | saber-tool macOS app |
 | blocking | 1.7.0 | Apache-2.0 OR MIT | saber-tool AppImage |
 | bytemuck | 1.25.0 | Zlib OR Apache-2.0 OR MIT | saber firmware |
 | bytemuck | 1.25.1 | Zlib OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | bytemuck_derive | 1.11.0 | Zlib OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | byteorder | 1.5.0 | Unlicense OR MIT | saber-tool, saber firmware, kiosk-host |
-| byteorder-lite | 0.1.0 | Unlicense OR MIT | saber-tool AppImage, saber-tool for Windows |
+| byteorder-lite | 0.1.0 | Unlicense OR MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | calloop | 0.13.0 | MIT | saber-tool AppImage |
 | calloop-wayland-source | 0.3.0 | MIT | saber-tool AppImage |
 | cfg-if | 1.0.4 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| cgl | 0.3.2 | MIT / Apache-2.0 | saber-tool macOS app |
 | clap | 4.6.1 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | clap_builder | 4.6.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | clap_derive | 4.6.1 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | clap_lex | 1.1.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | cobs | 0.3.0 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | codespan-reporting | 0.11.1 | Apache-2.0 | saber firmware |
-| color | 0.3.3 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows |
+| color | 0.3.3 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | colorchoice | 1.0.5 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | concurrent-queue | 2.5.0 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| core-foundation | 0.9.4 | MIT OR Apache-2.0 | saber-tool macOS app |
+| core-foundation-sys | 0.8.7 | MIT OR Apache-2.0 | saber-tool macOS app |
+| core-graphics | 0.23.2 | MIT OR Apache-2.0 | saber-tool macOS app |
+| core-graphics-types | 0.1.3 | MIT OR Apache-2.0 | saber-tool macOS app |
 | cortex-m | 0.7.7 | MIT OR Apache-2.0 | saber firmware |
 | cortex-m-rt | 0.7.5 | MIT OR Apache-2.0 | saber firmware |
 | cortex-m-rt-macros | 0.7.5 | MIT OR Apache-2.0 | saber firmware |
@@ -79,7 +87,7 @@ The binaries in this repository contain third-party open-source software, used u
 | crypto-common | 0.1.7 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | csv | 1.4.0 | Unlicense/MIT | saber-tool, kiosk-host |
 | csv-core | 0.1.13 | Unlicense/MIT | saber-tool, kiosk-host |
-| cursor-icon | 1.2.0 | MIT OR Apache-2.0 OR Zlib | saber-tool AppImage, saber-tool for Windows |
+| cursor-icon | 1.2.0 | MIT OR Apache-2.0 OR Zlib | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | darling | 0.14.4 | MIT | saber-tool, kiosk-host |
 | darling | 0.20.11 | MIT | saber firmware |
 | darling_core | 0.14.4 | MIT | saber-tool, kiosk-host |
@@ -89,21 +97,23 @@ The binaries in this repository contain third-party open-source software, used u
 | deku | 0.16.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | deku_derive | 0.16.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | digest | 0.10.7 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
+| dispatch | 0.2.0 | MIT | saber-tool macOS app |
+| dispatch2 | 0.3.1 | Zlib OR Apache-2.0 OR MIT | saber-tool macOS app |
 | displaydoc | 0.2.6 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | dlib | 0.5.3 | MIT | saber-tool AppImage |
 | docsplay | 0.1.3 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | docsplay-macros | 0.1.2 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
-| document-features | 0.2.12 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber firmware |
+| document-features | 0.2.12 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber firmware, saber-tool macOS app |
 | downcast-rs | 1.2.1 | MIT/Apache-2.0 | saber-tool AppImage |
-| dpi | 0.1.2 | Apache-2.0 AND MIT | saber-tool AppImage, saber-tool for Windows |
+| dpi | 0.1.2 | Apache-2.0 AND MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | dunce | 1.0.5 | CC0-1.0 OR MIT-0 OR Apache-2.0 | saber-tool, kiosk-host |
-| ecolor | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
-| eframe | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
-| egui | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
-| egui-winit | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
-| egui_glow | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| ecolor | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| eframe | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| egui | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| egui-winit | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| egui_glow | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | either | 1.16.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
-| emath | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| emath | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | embassy-embedded-hal | 0.3.2 | MIT OR Apache-2.0 | saber firmware |
 | embassy-embedded-hal | 0.4.0 | MIT OR Apache-2.0 | saber firmware |
 | embassy-executor | 0.7.0 | MIT OR Apache-2.0 | saber firmware |
@@ -132,32 +142,35 @@ The binaries in this repository contain third-party open-source software, used u
 | endi | 1.1.1 | MIT | saber-tool AppImage |
 | enumflags2 | 0.7.12 | MIT OR Apache-2.0 | saber-tool AppImage |
 | enumflags2_derive | 0.7.12 | MIT OR Apache-2.0 | saber-tool AppImage |
-| epaint | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
-| epaint_default_fonts | 0.38.1 | (MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0 | saber-tool AppImage, saber-tool for Windows |
+| epaint | 0.38.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| epaint_default_fonts | 0.38.1 | (MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | equivalent | 1.0.2 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
-| errno | 0.3.14 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| errno | 0.3.14 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | esp-idf-part | 0.5.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | espflash | 3.3.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
-| euclid | 0.22.14 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| euclid | 0.22.14 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | event-listener | 5.4.2 | Apache-2.0 OR MIT | saber-tool AppImage |
 | event-listener-strategy | 0.5.4 | Apache-2.0 OR MIT | saber-tool AppImage |
 | fastrand | 2.4.1 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
-| fdeflate | 0.3.7 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
-| fearless_simd | 1.4.0 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows |
-| fearless_simd_macros | 0.1.0 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows |
+| fdeflate | 0.3.7 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| fearless_simd | 1.4.0 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| fearless_simd_macros | 0.1.0 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | fixed | 1.29.0 | MIT/Apache-2.0 | saber firmware |
 | flate2 | 1.1.9 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | float-cmp | 0.9.0 | MIT | saber firmware |
 | fnv | 1.0.7 | Apache-2.0 / MIT | saber-tool, saber firmware, kiosk-host |
-| foldhash | 0.2.0 | Zlib | saber-tool AppImage, saber-tool for Windows |
-| font-types | 0.12.7 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| foldhash | 0.2.0 | Zlib | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| font-types | 0.12.7 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| foreign-types | 0.5.0 | MIT/Apache-2.0 | saber-tool macOS app |
+| foreign-types-macros | 0.2.4 | MIT/Apache-2.0 | saber-tool macOS app |
+| foreign-types-shared | 0.3.1 | MIT/Apache-2.0 | saber-tool macOS app |
 | form_urlencoded | 1.2.2 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | funty | 2.0.0 | MIT | saber-tool, kiosk-host |
 | futures-channel | 0.3.34 | MIT OR Apache-2.0 | saber-tool AppImage |
 | futures-core | 0.3.32 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
-| futures-core | 0.3.34 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| futures-core | 0.3.34 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | futures-io | 0.3.32 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
-| futures-io | 0.3.34 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| futures-io | 0.3.34 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | futures-lite | 2.6.1 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | futures-macro | 0.3.34 | MIT OR Apache-2.0 | saber-tool AppImage |
 | futures-sink | 0.3.32 | MIT OR Apache-2.0 | saber firmware |
@@ -167,18 +180,18 @@ The binaries in this repository contain third-party open-source software, used u
 | futures-util | 0.3.34 | MIT OR Apache-2.0 | saber-tool AppImage |
 | generic-array | 0.14.7 | MIT | saber-tool, saber firmware, kiosk-host |
 | gethostname | 1.1.0 | Apache-2.0 | saber-tool AppImage |
-| getrandom | 0.3.4 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| getrandom | 0.3.4 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | getrandom | 0.4.4 | MIT OR Apache-2.0 | saber-tool AppImage |
 | gimli | 0.29.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
-| glow | 0.17.0 | MIT OR Apache-2.0 OR Zlib | saber-tool AppImage, saber-tool for Windows |
-| glutin | 0.32.3 | Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
-| glutin-winit | 0.5.0 | MIT | saber-tool AppImage, saber-tool for Windows |
+| glow | 0.17.0 | MIT OR Apache-2.0 OR Zlib | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| glutin | 0.32.3 | Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| glutin-winit | 0.5.0 | MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | glutin_egl_sys | 0.7.1 | Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
 | glutin_glx_sys | 0.6.1 | Apache-2.0 | saber-tool AppImage |
 | glutin_wgl_sys | 0.6.1 | Apache-2.0 | saber-tool for Windows |
-| guillotiere | 0.7.0 | MIT/Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| guillotiere | 0.7.0 | MIT/Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | half | 2.7.1 | MIT OR Apache-2.0 | saber firmware |
-| harfrust | 0.15.0 | MIT | saber-tool AppImage, saber-tool for Windows |
+| harfrust | 0.15.0 | MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | hash32 | 0.3.1 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | hashbrown | 0.17.1 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | heapless | 0.8.0 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
@@ -197,30 +210,32 @@ The binaries in this repository contain third-party open-source software, used u
 | idna | 1.1.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | idna_adapter | 1.2.2 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | ihex | 3.0.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
-| image | 0.25.10 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
-| image-webp | 0.2.5 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| image | 0.25.10 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| image-webp | 0.2.5 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | indexmap | 2.14.0 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| io-kit-sys | 0.4.1 | MIT / Apache-2.0 | saber-tool macOS app |
 | io-lifetimes | 1.0.11 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | is_terminal_polyfill | 1.70.2 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | itertools | 0.12.1 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
-| itertools | 0.15.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| itertools | 0.15.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | itoa | 1.0.18 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | jep106 | 0.2.10 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
-| kurbo | 0.13.2 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows |
+| kurbo | 0.13.2 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | lalrpop-util | 0.22.2 | Apache-2.0 OR MIT | saber firmware |
 | libc | 0.2.186 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
-| libc | 0.2.192 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
-| libloading | 0.8.9 | ISC | saber-tool AppImage, saber-tool for Windows |
+| libc | 0.2.192 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| libloading | 0.8.9 | ISC | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | libudev-sys | 0.1.4 | MIT | saber-tool, kiosk-host |
-| linebender_resource_handle | 0.1.1 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows |
+| linebender_resource_handle | 0.1.1 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | linux-raw-sys | 0.12.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | linux-raw-sys | 0.4.15 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | litemap | 0.8.2 | Unicode-3.0 | saber-tool, kiosk-host |
 | litrs | 1.0.0 | MIT OR Apache-2.0 | saber firmware |
-| litrs | 1.1.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| litrs | 1.1.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | lock_api | 0.4.14 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | log | 0.4.33 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
-| log | 0.4.35 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| log | 0.4.35 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| mach2 | 0.4.3 | BSD-2-Clause OR MIT OR Apache-2.0 | saber-tool macOS app |
 | md-5 | 0.10.6 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | md5 | 0.7.0 | Apache-2.0/MIT | saber-tool, kiosk-host |
 | memchr | 2.8.2 | Unlicense OR MIT | saber firmware |
@@ -232,15 +247,24 @@ The binaries in this repository contain third-party open-source software, used u
 | miniz_oxide | 0.7.4 | MIT OR Zlib OR Apache-2.0 | saber-tool, kiosk-host |
 | miniz_oxide | 0.8.9 | MIT OR Zlib OR Apache-2.0 | saber-tool, kiosk-host |
 | mipidsi | 0.9.0 | MIT | saber firmware |
-| moxcms | 0.8.2 | BSD-3-Clause OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| moxcms | 0.8.2 | BSD-3-Clause OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | nb | 0.1.3 | MIT OR Apache-2.0 | saber firmware |
 | nb | 1.1.0 | MIT OR Apache-2.0 | saber firmware |
 | nix | 0.30.1 | MIT | saber-tool, kiosk-host |
-| nohash-hasher | 0.2.0 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows |
+| nohash-hasher | 0.2.0 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | num-traits | 0.2.19 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | num_enum | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 | saber firmware |
 | num_enum_derive | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 | saber firmware |
 | nusb | 0.1.14 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
+| objc-sys | 0.3.5 | MIT | saber-tool macOS app |
+| objc2 | 0.5.3 | MIT | saber-tool macOS app |
+| objc2 | 0.6.5 | MIT | saber-tool macOS app |
+| objc2-app-kit | 0.2.2 | MIT | saber-tool macOS app |
+| objc2-app-kit | 0.3.2 | Zlib OR Apache-2.0 OR MIT | saber-tool macOS app |
+| objc2-core-foundation | 0.3.2 | Zlib OR Apache-2.0 OR MIT | saber-tool macOS app |
+| objc2-encode | 4.1.0 | MIT | saber-tool macOS app |
+| objc2-foundation | 0.2.2 | MIT | saber-tool macOS app |
+| objc2-foundation | 0.3.2 | MIT | saber-tool macOS app |
 | object | 0.35.0 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | once_cell | 1.21.4 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | once_cell_polyfill | 1.70.2 | MIT OR Apache-2.0 | saber-tool for Windows |
@@ -250,7 +274,7 @@ The binaries in this repository contain third-party open-source software, used u
 | parking_lot_core | 0.9.12 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | parse_int | 0.6.0 | Apache-2.0/MIT/BSL-1.0/CC0-1.0 | saber-tool, kiosk-host |
 | paste | 1.0.15 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
-| peniko | 0.6.1 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows |
+| peniko | 0.6.1 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | percent-encoding | 2.3.2 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | pin-project-lite | 0.2.17 | Apache-2.0 OR MIT | saber-tool, saber firmware, kiosk-host |
 | pio | 0.3.0 | MIT | saber firmware |
@@ -258,10 +282,10 @@ The binaries in this repository contain third-party open-source software, used u
 | pio-parser | 0.3.0 | MIT | saber firmware |
 | pio-proc | 0.3.0 | MIT | saber firmware |
 | piper | 0.2.5 | MIT OR Apache-2.0 | saber-tool AppImage |
-| png | 0.18.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| png | 0.18.1 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | polling | 3.11.0 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | pollster | 0.4.0 | Apache-2.0/MIT | saber-tool AppImage |
-| polycool | 0.4.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| polycool | 0.4.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | portable-atomic | 1.13.1 | Apache-2.0 OR MIT | saber firmware |
 | postcard | 1.1.3 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | potential_utf | 0.1.5 | Unicode-3.0 | saber-tool, kiosk-host |
@@ -273,9 +297,9 @@ The binaries in this repository contain third-party open-source software, used u
 | proc-macro-error-attr2 | 2.0.0 | MIT OR Apache-2.0 | saber firmware |
 | proc-macro-error2 | 2.0.1 | MIT OR Apache-2.0 | saber firmware |
 | proc-macro2 | 1.0.106 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
-| profiling | 1.0.18 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
-| pxfm | 0.2.5 | BSD-3-Clause OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
-| quick-error | 2.0.1 | MIT/Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| profiling | 1.0.18 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| pxfm | 0.2.5 | BSD-3-Clause OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| quick-error | 2.0.1 | MIT/Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | quick-xml | 0.41.0 | MIT | saber-tool AppImage |
 | quote | 1.0.46 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | radium | 0.7.0 | MIT | saber-tool, kiosk-host |
@@ -283,13 +307,13 @@ The binaries in this repository contain third-party open-source software, used u
 | rand_chacha | 0.9.0 | MIT OR Apache-2.0 | saber-tool AppImage |
 | rand_core | 0.6.4 | MIT OR Apache-2.0 | saber firmware |
 | rand_core | 0.9.5 | MIT OR Apache-2.0 | saber-tool AppImage |
-| raw-window-handle | 0.6.2 | MIT OR Apache-2.0 OR Zlib | saber-tool AppImage, saber-tool for Windows |
-| read-fonts | 0.46.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| raw-window-handle | 0.6.2 | MIT OR Apache-2.0 OR Zlib | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| read-fonts | 0.46.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | regex | 1.13.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | regex-automata | 0.4.14 | MIT OR Apache-2.0 | saber firmware |
 | regex-automata | 0.4.15 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | regex-syntax | 0.8.11 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
-| rfd | 0.15.4 | MIT | saber-tool AppImage, saber-tool for Windows |
+| rfd | 0.15.4 | MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | rgb | 0.8.53 | MIT | saber firmware |
 | rmp | 0.8.15 | MIT | saber-tool, kiosk-host |
 | rmp-serde | 1.3.1 | MIT | saber-tool, kiosk-host |
@@ -303,7 +327,7 @@ The binaries in this repository contain third-party open-source software, used u
 | scoped-tls | 1.0.1 | MIT/Apache-2.0 | saber-tool AppImage |
 | scopeguard | 1.2.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | scroll | 0.12.0 | MIT | saber-tool, kiosk-host |
-| self_cell | 1.3.0 | Apache-2.0 OR GPL-2.0-only | saber-tool AppImage, saber-tool for Windows |
+| self_cell | 1.3.0 | Apache-2.0 OR GPL-2.0-only | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | serde | 1.0.228 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | serde_core | 1.0.228 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | serde_derive | 1.0.228 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
@@ -317,14 +341,14 @@ The binaries in this repository contain third-party open-source software, used u
 | signal-hook-registry | 1.4.9 | MIT OR Apache-2.0 | saber-tool AppImage |
 | simd-adler32 | 0.3.9 | MIT | saber-tool, kiosk-host |
 | siphasher | 1.0.3 | MIT/Apache-2.0 | saber-tool, saber firmware, kiosk-host |
-| skrifa | 0.49.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| skrifa | 0.49.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | slab | 0.4.12 | MIT | saber-tool, kiosk-host |
 | smallvec | 1.15.2 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
-| smallvec | 1.16.7 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| smallvec | 1.16.7 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | smart-leds | 0.4.0 | MIT OR Apache-2.0 | saber firmware |
 | smart-leds-trait | 0.3.2 | MIT OR Apache-2.0 | saber firmware |
 | smithay-client-toolkit | 0.19.2 | MIT | saber-tool AppImage |
-| smol_str | 0.2.2 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| smol_str | 0.2.2 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | stable_deref_trait | 1.2.1 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | static_assertions | 1.1.0 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | static_cell | 2.1.1 | MIT OR Apache-2.0 | saber firmware |
@@ -336,7 +360,7 @@ The binaries in this repository contain third-party open-source software, used u
 | svg | 0.17.0 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | syn | 1.0.109 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | syn | 2.0.118 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
-| syn | 3.0.12 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| syn | 3.0.12 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | synstructure | 0.13.2 | MIT | saber-tool, kiosk-host |
 | tap | 1.0.1 | MIT | saber-tool, kiosk-host |
 | termcolor | 1.4.1 | Unlicense OR MIT | saber firmware |
@@ -360,20 +384,20 @@ The binaries in this repository contain third-party open-source software, used u
 | typenum | 1.20.1 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | udev | 0.9.3 | MIT | saber-tool, kiosk-host |
 | uf2-decode | 0.2.0 | MIT | saber-tool, kiosk-host |
-| unicode-general-category | 1.1.0 | Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| unicode-general-category | 1.1.0 | Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | unicode-ident | 1.0.24 | (MIT OR Apache-2.0) AND Unicode-3.0 | saber-tool, saber firmware, kiosk-host |
-| unicode-properties | 0.1.5 | (MIT OR Apache-2.0) AND Unicode-3.0 | saber-tool AppImage, saber-tool for Windows |
-| unicode-segmentation | 1.14.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| unicode-properties | 0.1.5 | (MIT OR Apache-2.0) AND Unicode-3.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| unicode-segmentation | 1.14.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | unicode-width | 0.1.14 | MIT OR Apache-2.0 | saber-tool, saber firmware, kiosk-host |
 | unsafe-libyaml | 0.2.11 | MIT | saber-tool, kiosk-host |
 | url | 2.5.8 | MIT OR Apache-2.0 | saber-tool, kiosk-host |
 | urlencoding | 2.1.3 | MIT | saber-tool AppImage |
 | utf8_iter | 1.0.4 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | utf8parse | 0.2.2 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
-| uuid | 1.30.0 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows |
+| uuid | 1.30.0 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | vcell | 0.1.3 | MIT OR Apache-2.0 | saber firmware |
-| vello_common | 0.4.0 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows |
-| vello_cpu | 0.4.0 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows |
+| vello_common | 0.4.0 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
+| vello_cpu | 0.4.0 | Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | void | 1.0.2 | MIT | saber firmware |
 | volatile-register | 0.2.2 | MIT OR Apache-2.0 | saber firmware |
 | wayland-backend | 0.3.17 | MIT | saber-tool AppImage |
@@ -385,7 +409,7 @@ The binaries in this repository contain third-party open-source software, used u
 | wayland-protocols-wlr | 0.3.12 | MIT | saber-tool AppImage |
 | wayland-scanner | 0.31.11 | MIT | saber-tool AppImage |
 | wayland-sys | 0.31.11 | MIT | saber-tool AppImage |
-| web-time | 1.1.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| web-time | 1.1.0 | MIT OR Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | windows-link | 0.2.1 | MIT OR Apache-2.0 | saber-tool for Windows |
 | windows-sys | 0.48.0 | MIT OR Apache-2.0 | saber-tool for Windows |
 | windows-sys | 0.52.0 | MIT OR Apache-2.0 | saber-tool for Windows |
@@ -395,7 +419,7 @@ The binaries in this repository contain third-party open-source software, used u
 | windows-targets | 0.52.6 | MIT OR Apache-2.0 | saber-tool for Windows |
 | windows_x86_64_gnu | 0.48.5 | MIT OR Apache-2.0 | saber-tool for Windows |
 | windows_x86_64_gnu | 0.52.6 | MIT OR Apache-2.0 | saber-tool for Windows |
-| winit | 0.30.13 | Apache-2.0 | saber-tool AppImage, saber-tool for Windows |
+| winit | 0.30.13 | Apache-2.0 | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | winnow | 0.5.40 | MIT | saber-tool, kiosk-host |
 | winnow | 0.7.15 | MIT | kiosk-host |
 | winnow | 1.0.5 | MIT | saber-tool AppImage |
@@ -417,7 +441,7 @@ The binaries in this repository contain third-party open-source software, used u
 | zero | 0.1.3 | Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | zerocopy | 0.7.35 | BSD-2-Clause OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | zerocopy | 0.8.52 | BSD-2-Clause OR Apache-2.0 OR MIT | saber firmware |
-| zerocopy | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows |
+| zerocopy | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | saber-tool AppImage, saber-tool for Windows, saber-tool macOS app |
 | zerocopy-derive | 0.7.35 | BSD-2-Clause OR Apache-2.0 OR MIT | saber-tool, kiosk-host |
 | zerocopy-derive | 0.8.52 | BSD-2-Clause OR Apache-2.0 OR MIT | saber firmware |
 | zerofrom | 0.1.8 | Unicode-3.0 | saber-tool, kiosk-host |
@@ -13125,4 +13149,369 @@ to be subject to copyright, resulting in confusion over whether it
 negated the permissions granted in the license. In the spirit of
 permissive licensing, and of not having licensing issues being an
 obstacle to adoption, that text has been removed.
+```
+
+## saber-tool macOS app: more licence texts
+
+For the crates only the macOS app has. A licence whose text already appears above, word for word, is not repeated.
+
+### foreign-types 0.5.0, foreign-types-macros 0.2.4, foreign-types-shared 0.3.1
+
+```
+Copyright (c) 2017 The foreign-types Developers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### io-kit-sys 0.4.1
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+    
+   Copyright (c) 2017-2018 Junji Takakura
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+```
+
+### io-kit-sys 0.4.1
+
+```
+Copyright (c) 2017-2018 Junji Takakura
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+### mach2 0.4.3
+
+```
+Copyright (c) 2019 Nick Fitzgerald, 2021 Yuki Okushi
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+### mach2 0.4.3
+
+```
+Copyright (c) 2019 Nick Fitzgerald, 2021 Yuki Okushi
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### block2, dispatch2, objc-sys, objc2, objc2-app-kit, objc2-core-foundation, objc2-encode, objc2-foundation (every version listed)
+
+```
+Copyright 2026 Mads Marquart
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### dispatch 0.2.0
+
+MIT, by Steven Sheldon. The crate ships no licence file; these are the MIT terms it names.
+
+```
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
 ```

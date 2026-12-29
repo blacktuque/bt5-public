@@ -74,6 +74,30 @@ If it says it can't mount itself (FUSE is missing), add
 `--appimage-extract-and-run`. On a Raspberry Pi, use the command-line
 `saber-tool-aarch64-linux` below.
 
+## macOS: the app
+
+**`saber-tool-macos.zip`** is the same app for a Mac, Apple silicon or Intel,
+with macOS 11 or newer.
+
+1. **Download it and unzip it** (double-click), and move **Saber Tool** to
+   Applications if you like.
+2. **Allow it, once.** The app isn't registered with Apple, so the first time
+   you open it macOS says it can't check it. Press **Done**, then go to
+   **System Settings → Privacy & Security**, scroll down and press **Open
+   Anyway**. On macOS 14 or older you can right-click the app and choose
+   **Open** instead.
+3. **Follow the three steps on screen** to put the saber in BOOTSEL mode. There
+   is no driver to set up. If the Mac asks whether to allow the accessory to
+   connect, allow it. A disk called RPI-RP2 appears too: ignore it, and the
+   notice about not ejecting it.
+
+Everything else is as on Windows, except that backups go in a `Saber backups`
+folder in your home folder. The app is also the command-line tool:
+
+```sh
+"/Applications/Saber Tool.app/Contents/MacOS/saber-tool" --probe usb show
+```
+
 ## Wiring
 
 You need a CMSIS-DAP probe: a Raspberry Pi Debug Probe, or any RP2040 board
