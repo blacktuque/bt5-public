@@ -35,8 +35,11 @@ for the next one.
 Backups go in a `Saber backups` folder beside the app, or in your Documents if
 it can't write there. Keep them private: they hold the saber's secret key.
 
-Conference sabers have no USB port. For those, wire up a debug probe (below)
-and the app finds that instead.
+Conference sabers have no USB port. Put one in a jig, or wire up a debug probe
+(below), and plug that in instead: the app reads the saber through it by
+itself, with no BOOTSEL mode. Take the saber out and the app notices within a
+couple of seconds; put another in and it reads that one. Close the app before
+using the probe with anything else.
 
 The same file is also the command-line tool, for a terminal in its folder:
 `.\saber-tool-x86_64-windows.exe --probe usb show`. It is a windowed program,
