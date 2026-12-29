@@ -8,6 +8,40 @@ record, and the badge's id, role and secret. It also flashes firmware.
 Every change is signed with **your badge's own secret**, which the tool reads
 off the badge. The badge accepts the result as genuine.
 
+## Windows: the app
+
+**`saber-tool-x86_64-windows.exe`** is the whole tool in one file, with a
+window instead of a command line. There is nothing to install: put it anywhere
+and double-click it. It needs Windows 10 or 11 on a 64-bit PC.
+
+1. **Start it.** It isn't signed, so Windows may say "Windows protected your
+   PC". Choose **More info**, then **Run anyway**.
+2. **Follow the three steps on screen:** batteries in and switched on, plug the
+   saber in, then hold **BOOTSEL** and tap **RESET**. The app notices the saber
+   by itself.
+3. **Set up USB access, once per computer.** Windows has no driver chosen for a
+   saber in BOOTSEL mode. Press **Set up USB access** and agree when Windows
+   asks: it puts Microsoft's own WinUSB driver on the saber, and downloads
+   nothing. If that doesn't work, do it by hand with
+   [Zadig](https://zadig.akeo.ie): pick **RP2 Boot (Interface 1)**, then
+   **WinUSB**, then **Install Driver**. Don't pick Interface 0, which is the
+   RPI-RP2 drive.
+
+The **Saber** tab then shows everything the saber has saved. **Commands** has
+every command below as a form. **Preview** shows what a change would do without
+writing it. After a change the saber restarts, so put it back in BOOTSEL mode
+for the next one.
+
+Backups go in a `Saber backups` folder beside the app, or in your Documents if
+it can't write there. Keep them private: they hold the saber's secret key.
+
+Conference sabers have no USB port. For those, wire up a debug probe (below)
+and the app finds that instead.
+
+The same file is also the command-line tool, for a terminal in its folder:
+`.\saber-tool-x86_64-windows.exe --probe usb show`. It is a windowed program,
+so the prompt comes back before the output does.
+
 ## Wiring
 
 You need a CMSIS-DAP probe: a Raspberry Pi Debug Probe, or any RP2040 board
@@ -45,7 +79,7 @@ cycle the badge to leave BOOTSEL without writing. `--speed` doesn't apply.
 
 ## Setup
 
-Run these from this directory:
+On Linux, run these from this directory:
 
 ```sh
 # Linux, once: let your user open the probe (and a badge in BOOTSEL mode),
@@ -58,8 +92,8 @@ chmod +x saber-tool-x86_64-linux          # saber-tool-aarch64-linux on a 64-bit
 ./saber-tool-x86_64-linux show            # everything the badge has saved
 ```
 
-The binaries are self-contained. They need only `libudev.so.1`, which any
-systemd distro already has. The examples below write `saber-tool` for
+The Linux binaries are self-contained. They need only `libudev.so.1`, which
+any systemd distro already has. The examples below write `saber-tool` for
 whichever binary you're using.
 
 **Back up first.** The identity page holds the badge's id and secret. Keep the

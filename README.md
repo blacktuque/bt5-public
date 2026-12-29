@@ -20,6 +20,12 @@ for play at home: games with best scores, everything unlocked, rainbow
 blades, a flashlight, and battles that pair, count down and score on their
 own. See [Play firmware](#play-firmware).
 
+**New: `saber-tool` for Windows.** One file, nothing to install: it walks you
+through connecting the saber, shows what's on it, and does everything the
+command-line tool does. Get
+[`saber-tool-x86_64-windows.exe`](tools/saber-tool-x86_64-windows.exe) and see
+[tools/README.md](tools/README.md#windows-the-app).
+
 > **Spoilers ahead.** `saber-tool` can complete every challenge for you. If you
 > would rather work them out, reverse the firmware first and reach for the
 > tool afterwards.
@@ -38,7 +44,7 @@ own. See [Play firmware](#play-firmware).
 | `saber-fw/saber-play-fw.uf2` | Post-con saber with USB-C | The same family edition as a UF2 file, for drag-and-drop flashing over USB-C. No tools needed. See [Play firmware](#play-firmware). |
 | `saber-fw/README.md` | — | What each saber firmware does, and how to flash it. |
 | `scoreboard/` | Your computer (Linux) + a kiosk saber | **kiosk-host**, the con's leaderboard: reads reports off a kiosk saber and serves the standings page. See [scoreboard/README.md](scoreboard/README.md). |
-| `tools/` | Your computer (Linux) | **saber-tool**, the organizers' badge tooling: reads, backs up and edits everything the badge saves, and flashes firmware. See [Editing your badge](#editing-your-badge). |
+| `tools/` | Your computer (Windows or Linux) | **saber-tool**, the organizers' badge tooling: reads, backs up and edits everything the badge saves, and flashes firmware. See [Editing your badge](#editing-your-badge). |
 | `droid-fw/remote_fw.bin` | Remote (CH32V003) | The **bench remote**. Five keys, five badge buttons, used from across the room. |
 | `droid-fw/remote_fw_lightshow.bin` | Remote (CH32V003) | The **light-show remote**. Every key fires a blade animation on each badge in range. |
 | `droid-fw/remote_fw_jeopardy.bin` | Remote (CH32V003) | The **Jeopardy remote** used to run Hacker Jeopardy: right answer, countdown, time's up and buzz-in on every blade in range, plus room-wide silence and max volume. |
@@ -174,7 +180,8 @@ used, packaged for players. With the probe wired up as above, it reads and
 backs up everything the badge saves and can change any of it: handle,
 challenges, allegiance, talks, duel record, and the badge's id, role and
 secret. Every change is signed with your badge's own secret, so the badge
-accepts it. It needs nothing installed:
+accepts it. It needs nothing installed. On Windows, open
+`saber-tool-x86_64-windows.exe`; on Linux:
 
 ```sh
 cd tools
