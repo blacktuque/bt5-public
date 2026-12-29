@@ -20,11 +20,13 @@ for play at home: games with best scores, everything unlocked, rainbow
 blades, a flashlight, and battles that pair, count down and score on their
 own. See [Play firmware](#play-firmware).
 
-**New: `saber-tool` for Windows.** One file, nothing to install: it walks you
-through connecting the saber, shows what's on it, and does everything the
-command-line tool does. Get
-[`saber-tool-x86_64-windows.exe`](tools/saber-tool-x86_64-windows.exe) and see
-[tools/README.md](tools/README.md#windows-the-app).
+**New: `saber-tool` as an app, for Windows and Linux.** One file, nothing to
+install: it walks you through connecting the saber, shows what's on it, and
+does everything the command-line tool does. See
+[tools/README.md](tools/README.md).
+
+- Windows: [`saber-tool-x86_64-windows.exe`](tools/saber-tool-x86_64-windows.exe)
+- Linux: [`saber-tool-x86_64-linux.AppImage`](tools/saber-tool-x86_64-linux.AppImage)
 
 > **Spoilers ahead.** `saber-tool` can complete every challenge for you. If you
 > would rather work them out, reverse the firmware first and reach for the
@@ -181,7 +183,8 @@ backs up everything the badge saves and can change any of it: handle,
 challenges, allegiance, talks, duel record, and the badge's id, role and
 secret. Every change is signed with your badge's own secret, so the badge
 accepts it. It needs nothing installed. On Windows, open
-`saber-tool-x86_64-windows.exe`; on Linux:
+`saber-tool-x86_64-windows.exe`. On Linux, open
+`saber-tool-x86_64-linux.AppImage`, or use a terminal:
 
 ```sh
 cd tools

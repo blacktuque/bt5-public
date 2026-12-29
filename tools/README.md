@@ -42,6 +42,35 @@ The same file is also the command-line tool, for a terminal in its folder:
 `.\saber-tool-x86_64-windows.exe --probe usb show`. It is a windowed program,
 so the prompt comes back before the output does.
 
+## Linux: the app
+
+**`saber-tool-x86_64-linux.AppImage`** is the same app for a 64-bit Linux PC,
+in one file with nothing to install.
+
+1. **Download it and let it run.** In your file manager, open its
+   **Properties** and turn on **Executable as Program** (the name varies), then
+   double-click it. Or in a terminal:
+
+   ```sh
+   chmod +x saber-tool-x86_64-linux.AppImage
+   ./saber-tool-x86_64-linux.AppImage
+   ```
+
+2. **Follow the three steps on screen** to put the saber in BOOTSEL mode, as on
+   Windows.
+3. **Set up USB access, once per computer.** If the app says the saber can't be
+   opened yet, press **Set up USB access** and give your password. It installs
+   the udev rule from [Setup](#setup) for you. If you have already done that
+   step, you won't be asked.
+
+Everything else is as on Windows, including the `Saber backups` folder beside
+the app. With a command after it, the same file is the command-line tool:
+`./saber-tool-x86_64-linux.AppImage --probe usb show`.
+
+If it says it can't mount itself (FUSE is missing), add
+`--appimage-extract-and-run`. On a Raspberry Pi, use the command-line
+`saber-tool-aarch64-linux` below.
+
 ## Wiring
 
 You need a CMSIS-DAP probe: a Raspberry Pi Debug Probe, or any RP2040 board
@@ -79,7 +108,7 @@ cycle the badge to leave BOOTSEL without writing. `--speed` doesn't apply.
 
 ## Setup
 
-On Linux, run these from this directory:
+For the command-line tool on Linux, run these from this directory:
 
 ```sh
 # Linux, once: let your user open the probe (and a badge in BOOTSEL mode),
